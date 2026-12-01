@@ -213,7 +213,10 @@
 /** Render a widget and its children into an image buffer with lv_snapshot_take(). */
 #define LV_USE_SNAPSHOT 0
 
-/** Backend that gives the SW renderer vector graphics support. */
+/** Backend that gives the SW renderer vector graphics support.
+ *
+ *  Enable: LV_DRAW_SW_SUPPORT_ARGB8888, LV_DRAW_SW_SUPPORT_ARGB8888_PREMULTIPLIED
+ */
 #define LV_USE_THORVG 1
 
 #if LV_USE_THORVG
@@ -534,6 +537,12 @@
 #define LV_USE_PPA_IMG 0
 
 #define LV_PPA_BURST_LENGTH 128
+
+/** Smaller areas are rotated on the CPU, which is faster for them. */
+#define LV_PPA_ROTATE_MIN_PIXELS 10240
+
+/** Smaller areas are rotated on the CPU, which is faster for them. */
+#define LV_PPA_ROTATE_180_MIN_PIXELS 10240
 
 #endif /*LV_USE_PPA*/
 
