@@ -1,0 +1,5 @@
+# The memory monitor needs LVGL's built-in allocator with its own heap
+CONFIG_LV_USE_BUILTIN_MALLOC=y
+CONFIG_LV_MEM_SIZE=4194304
+CONFIG_LV_USE_SYSMON=y
+CONFIG_LV_USE_MEM_MONITOR=y

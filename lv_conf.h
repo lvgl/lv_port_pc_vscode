@@ -33,7 +33,7 @@
  *  - LV_STDLIB_RTTHREAD
  *  - LV_STDLIB_CUSTOM: Custom (implemented externally)
  */
-#define LV_USE_STDLIB_MALLOC LV_STDLIB_BUILTIN
+#define LV_USE_STDLIB_MALLOC 1
 
 /** String functions source
  *  Possible values:
@@ -42,7 +42,7 @@
  *  - LV_STDLIB_RTTHREAD: RT-Thread (rt_memcpy/rt_memset/rt_strlen/rt_strcpy)
  *  - LV_STDLIB_CUSTOM: Custom (implemented externally)
  */
-#define LV_USE_STDLIB_STRING LV_STDLIB_BUILTIN
+#define LV_USE_STDLIB_STRING 1
 
 /** Sprintf functions source
  *  Possible values:
@@ -51,11 +51,11 @@
  *  - LV_STDLIB_RTTHREAD: RT-Thread (rt_vsnprintf)
  *  - LV_STDLIB_CUSTOM: Custom (implemented externally)
  */
-#define LV_USE_STDLIB_SPRINTF LV_STDLIB_BUILTIN
+#define LV_USE_STDLIB_SPRINTF 1
 
 #if LV_USE_STDLIB_MALLOC == LV_STDLIB_BUILTIN
 /** Size of the pool `lv_malloc()` allocates from. Needs to be at least 2kB (2048). */
-#define LV_MEM_SIZE (1024 * 1024)
+#define LV_MEM_SIZE 65536
 
 /** Place the pool at a fixed address instead of allocating it as a normal array.
  *  0: unused.
@@ -100,7 +100,7 @@
  *  - LV_OS_SDL2
  *  - LV_OS_CUSTOM
  */
-#define LV_USE_OS LV_OS_NONE
+#define LV_USE_OS 0
 
 #if LV_USE_OS == LV_OS_CUSTOM
 /** Custom OS include header */
@@ -138,7 +138,7 @@
  *  - LV_COLOR_FORMAT_ARGB8888
  *  - LV_COLOR_FORMAT_ARGB8888_PREMULTIPLIED
  */
-#define LV_COLOR_FORMAT_DEFAULT LV_COLOR_FORMAT_RGB565
+#define LV_COLOR_FORMAT_DEFAULT LV_COLOR_FORMAT_XRGB8888
 
 /** 0: no adjustment, get the integer part of the result (round down)
  *  64: round up from x.75
@@ -164,7 +164,7 @@
  *
  *  Enable: LV_USE_FLOAT
  */
-#define LV_USE_MATRIX 1
+#define LV_USE_MATRIX 0
 
 #if LV_USE_MATRIX
 /** The rendering engine must support 3x3 matrix transformations. */
@@ -186,7 +186,7 @@
 
 #if LV_USE_OS != LV_OS_NONE
 /** If FreeType or ThorVG is enabled, it is recommended to set it to 32KB or more. */
-#define LV_DRAW_THREAD_STACK_SIZE (32 * 1024)
+#define LV_DRAW_THREAD_STACK_SIZE 8192
 
 /** Thread priority controls the relative importance of the drawing threads.
  *  Values correspond to lv_thread_prio_t enum in lv_os.h:
@@ -208,7 +208,7 @@
  *
  *  Enable: LV_USE_MATRIX
  */
-#define LV_USE_VECTOR_GRAPHIC 1
+#define LV_USE_VECTOR_GRAPHIC 0
 
 /** Render a widget and its children into an image buffer with lv_snapshot_take(). */
 #define LV_USE_SNAPSHOT 0
@@ -218,7 +218,7 @@
 
 #if LV_USE_THORVG
 /** Build the ThorVG copy shipped with LVGL instead of linking an external one. */
-#define LV_USE_THORVG_INTERNAL 1 
+#define LV_USE_THORVG_INTERNAL 1
 
 #endif /*LV_USE_THORVG*/
 
@@ -286,7 +286,7 @@
 #define LV_GRADIENT_MAX_STOPS 2
 
 /** Adds linear gradients at an angle, plus radial and conical gradients. */
-#define LV_USE_DRAW_SW_COMPLEX_GRADIENTS 1
+#define LV_USE_DRAW_SW_COMPLEX_GRADIENTS 0
 
 #if LV_DRAW_SW_COMPLEX
 /** Maximum shadow size to buffer, where shadow size is `shadow_width + radius`.
@@ -310,7 +310,7 @@
  *  - LV_DRAW_SW_ASM_SVE2
  *  - LV_DRAW_SW_ASM_CUSTOM
  */
-#define LV_USE_DRAW_SW_ASM LV_DRAW_SW_ASM_NONE
+#define LV_USE_DRAW_SW_ASM 0
 
 #if LV_USE_DRAW_SW_ASM == LV_DRAW_SW_ASM_CUSTOM
 /** Custom assembly include file */
@@ -740,7 +740,7 @@
 #define LV_USE_OBJ_NAME 1
 
 /** Widget id (lv_obj_set_id) */
-#define LV_USE_OBJ_ID 1
+#define LV_USE_OBJ_ID 0
 
 #if LV_USE_OBJ_ID
 /** Automatic ID assignment on widget creation */
@@ -775,13 +775,13 @@
 #define LV_USE_EXT_DATA 0
 
 /** Use `float` instead of `int32_t` for coordinates and values that need sub-pixel precision. */
-#define LV_USE_FLOAT 1
+#define LV_USE_FLOAT 0
 
 /** Bind widgets to subject variables so they update automatically when the value changes. */
 #define LV_USE_OBSERVER 1
 
 /** Look up strings by ID for the selected language with lv_translation_get(). */
-#define LV_USE_TRANSLATION 0
+#define LV_USE_TRANSLATION 1
 
 /** Color filter style */
 #define LV_USE_COLOR_FILTER 0
@@ -793,7 +793,7 @@
  *============================================================================*/
 
 /** Logging */
-#define LV_USE_LOG 1
+#define LV_USE_LOG 0
 
 #if LV_USE_LOG
 /** Default log verbosity
@@ -808,7 +808,7 @@
 #define LV_LOG_LEVEL LV_LOG_LEVEL_WARN
 
 /** If not set, the user needs to register a callback with lv_log_register_print_cb(). */
-#define LV_LOG_PRINTF 1
+#define LV_LOG_PRINTF 0
 
 /** Add a timestamp to each log */
 #define LV_LOG_USE_TIMESTAMP 1
@@ -900,7 +900,7 @@
 #define LV_IMAGE_HEADER_CACHE_DEF_CNT 0
 
 /** Decoder for LVGL's run-length encoded binary image format. */
-#define LV_USE_RLE 1
+#define LV_USE_RLE 0
 
 /** LZ4 compress/decompress functions, used by LVGL's compressed binary images. */
 #define LV_USE_LZ4 0
@@ -912,7 +912,7 @@
 #endif /*LV_USE_LZ4*/
 
 /** Decode binary images to RAM */
-#define LV_BIN_DECODER_RAM_LOAD 1
+#define LV_BIN_DECODER_RAM_LOAD 0
 
 /** PNG decoder (LodePNG) */
 #define LV_USE_LODEPNG 1
@@ -921,10 +921,10 @@
 #define LV_USE_LIBPNG 0
 
 /** BMP decoder */
-#define LV_USE_BMP 1
+#define LV_USE_BMP 0
 
 /** Also decodes split JPEG, a custom format optimized for embedded systems. */
-#define LV_USE_TJPGD 1
+#define LV_USE_TJPGD 0
 
 /** High-performance decoder supporting the complete JPEG specifications. */
 #define LV_USE_LIBJPEG_TURBO 0
@@ -1025,61 +1025,61 @@
 #define LV_FONT_MONTSERRAT_20 1
 
 /** Montserrat 22 */
-#define LV_FONT_MONTSERRAT_22 1
+#define LV_FONT_MONTSERRAT_22 0
 
 /** Montserrat 24 */
 #define LV_FONT_MONTSERRAT_24 1
 
 /** Montserrat 26 */
-#define LV_FONT_MONTSERRAT_26 1
+#define LV_FONT_MONTSERRAT_26 0
 
 /** Montserrat 28 */
-#define LV_FONT_MONTSERRAT_28 1
+#define LV_FONT_MONTSERRAT_28 0
 
 /** Montserrat 30 */
-#define LV_FONT_MONTSERRAT_30 1
+#define LV_FONT_MONTSERRAT_30 0
 
 /** Montserrat 32 */
-#define LV_FONT_MONTSERRAT_32 1
+#define LV_FONT_MONTSERRAT_32 0
 
 /** Montserrat 34 */
-#define LV_FONT_MONTSERRAT_34 1
+#define LV_FONT_MONTSERRAT_34 0
 
 /** Montserrat 36 */
-#define LV_FONT_MONTSERRAT_36 1
+#define LV_FONT_MONTSERRAT_36 0
 
 /** Montserrat 38 */
-#define LV_FONT_MONTSERRAT_38 1
+#define LV_FONT_MONTSERRAT_38 0
 
 /** Montserrat 40 */
-#define LV_FONT_MONTSERRAT_40 1
+#define LV_FONT_MONTSERRAT_40 0
 
 /** Montserrat 42 */
-#define LV_FONT_MONTSERRAT_42 1
+#define LV_FONT_MONTSERRAT_42 0
 
 /** Montserrat 44 */
-#define LV_FONT_MONTSERRAT_44 1
+#define LV_FONT_MONTSERRAT_44 0
 
 /** Montserrat 46 */
-#define LV_FONT_MONTSERRAT_46 1
+#define LV_FONT_MONTSERRAT_46 0
 
 /** Montserrat 48 */
-#define LV_FONT_MONTSERRAT_48 1
+#define LV_FONT_MONTSERRAT_48 0
 
 /** Montserrat 28 (compressed) */
-#define LV_FONT_MONTSERRAT_28_COMPRESSED 1
+#define LV_FONT_MONTSERRAT_28_COMPRESSED 0
 
 /** Dejavu 16 (Persian, Hebrew, Arabic) */
-#define LV_FONT_DEJAVU_16_PERSIAN_HEBREW 1
+#define LV_FONT_DEJAVU_16_PERSIAN_HEBREW 0
 
 /** SourceHanSansSC 14 (CJK) */
 #define LV_FONT_SOURCE_HAN_SANS_SC_14_CJK 0
 
 /** SourceHanSansSC 16 (CJK) */
-#define LV_FONT_SOURCE_HAN_SANS_SC_16_CJK 1
+#define LV_FONT_SOURCE_HAN_SANS_SC_16_CJK 0
 
 /** Pixel perfect monospaced fonts */
-#define LV_FONT_UNSCII_8 1
+#define LV_FONT_UNSCII_8 0
 
 /** UNSCII 16 */
 #define LV_FONT_UNSCII_16 0
@@ -1177,7 +1177,7 @@
 #endif /*LV_USE_FONT_MANAGER*/
 
 /** Use images as glyphs in label and span widgets, e.g. to render emojis. */
-#define LV_USE_IMGFONT 1
+#define LV_USE_IMGFONT 0
 
 /** FreeType */
 #define LV_USE_FREETYPE 0
@@ -1203,7 +1203,7 @@
 
 #if LV_USE_TINY_TTF
 /** Load TTF data from files */
-#define LV_TINY_TTF_FILE_SUPPORT 0
+#define LV_TINY_TTF_FILE_SUPPORT 1
 
 /** Glyph cache size (glyphs) */
 #define LV_TINY_TTF_CACHE_GLYPH_CNT 128
@@ -1247,7 +1247,7 @@
  *
  *  Enable: LV_USE_CANVAS
  */
-#define LV_USE_BARCODE 1
+#define LV_USE_BARCODE 0
 
 /** Button */
 #define LV_USE_BUTTON 1
@@ -1461,7 +1461,7 @@
  *
  *  Enable: LV_USE_VECTOR_GRAPHIC
  */
-#define LV_USE_LOTTIE 1
+#define LV_USE_LOTTIE 0
 
 #endif /*LV_USE_THORVG*/
 
@@ -1478,7 +1478,7 @@
  *
  *  Enable: LV_USE_CANVAS
  */
-#define LV_USE_QRCODE 1
+#define LV_USE_QRCODE 0
 
 /** Legacy rlottie binding, kept for compatibility. Use LV_USE_LOTTIE instead. */
 #define LV_USE_RLOTTIE 0
@@ -1846,7 +1846,7 @@
  *  - LV_SDL_MOUSEWHEEL_MODE_ENCODER: Encoder input device
  *  - LV_SDL_MOUSEWHEEL_MODE_CROWN: Smart watch crown
  */
-#define LV_SDL_MOUSEWHEEL_MODE LV_SDL_MOUSEWHEEL_MODE_ENCODER
+#define LV_SDL_MOUSEWHEEL_MODE 0
 
 #endif /*LV_USE_SDL*/
 
@@ -1961,7 +1961,7 @@
 
 #if LV_USE_FS_STDIO
 /** Drive letter for stdio (65 = 'A', 0 = disabled) */
-#define LV_FS_STDIO_LETTER 'A'
+#define LV_FS_STDIO_LETTER 65
 
 /** Working directory for stdio */
 #define LV_FS_STDIO_PATH ""
@@ -2087,7 +2087,7 @@
 /** Periodically collect CPU, FPS and memory statistics and optionally show them in an
  *  on-screen overlay.
  */
-#define LV_USE_SYSMON 1
+#define LV_USE_SYSMON 0
 
 #if LV_USE_SYSMON
 /** The port provides `lv_os_get_proc_idle_percent` a per-process idle percentage
@@ -2371,13 +2371,13 @@
 #define LV_USE_ASSERT_NULL 0
 
 /** LV_ASSERT_STYLE */
-#define LV_USE_ASSERT_STYLE 1
+#define LV_USE_ASSERT_STYLE 0
 
 /** LV_ASSERT_MEM_INTEGRITY */
-#define LV_USE_ASSERT_MEM_INTEGRITY 1
+#define LV_USE_ASSERT_MEM_INTEGRITY 0
 
 /** LV_ASSERT_OBJ */
-#define LV_USE_ASSERT_OBJ 1
+#define LV_USE_ASSERT_OBJ 0
 
 /** Disable warning saying `LV_ASSERT_HANDLER_INCLUDE` is deprecated.
  *  This setting allows you to keep using old LVGL versions which rely on
@@ -2431,7 +2431,7 @@
  *  - LV_CHECK_ARG_LOG_MODE_MINIMAL: log 'Check failed' only (file/line from LV_LOG_WARN) (requires LV_USE_LOG)
  *  - LV_CHECK_ARG_LOG_MODE_VERBOSE: log 'Check failed: <cond>' plus caller-supplied message (requires LV_USE_LOG)
  */
-#define LV_CHECK_ARG_LOG_MODE LV_CHECK_ARG_LOG_MODE_NONE
+#define LV_CHECK_ARG_LOG_MODE 0
 
 /** LV_CHECK_OBJ verifies with lv_obj_has_class() that the object has the
  *  expected class. When disabled the class check is skipped
@@ -2537,7 +2537,7 @@
  *============================================================================*/
 
 /** Build examples */
-#define LV_BUILD_EXAMPLES 1
+#define LV_BUILD_EXAMPLES 0
 
 
 
@@ -2553,7 +2553,7 @@
  *
  *  Enable: LV_FONT_MONTSERRAT_14, LV_FONT_MONTSERRAT_20, LV_FONT_MONTSERRAT_24, LV_FONT_MONTSERRAT_26, LV_USE_DEMO_WIDGETS
  */
-#define LV_USE_DEMO_BENCHMARK 1
+#define LV_USE_DEMO_BENCHMARK 0
 
 #if LV_USE_DEMO_BENCHMARK
 /** Use the demo's own Montserrat fonts with aligned glyph bitmaps instead
@@ -2570,10 +2570,10 @@
 #endif /*LV_USE_GLTF*/
 
 /** Keypad and encoder demo */
-#define LV_USE_DEMO_KEYPAD_AND_ENCODER 1
+#define LV_USE_DEMO_KEYPAD_AND_ENCODER 0
 
 /** Music player demo */
-#define LV_USE_DEMO_MUSIC 1
+#define LV_USE_DEMO_MUSIC 0
 
 #if LV_USE_DEMO_MUSIC
 /** Square layout */
@@ -2598,10 +2598,10 @@
  *
  *  Enable: LV_USE_GRID
  */
-#define LV_USE_DEMO_RENDER 1
+#define LV_USE_DEMO_RENDER 0
 
 /** Stress demo */
-#define LV_USE_DEMO_STRESS 1
+#define LV_USE_DEMO_STRESS 0
 
 /** Vector graphic demo
  *
@@ -2613,10 +2613,10 @@
 #define LV_USE_DEMO_WIDGETS 1
 
 /** Flex layout demo */
-#define LV_USE_DEMO_FLEX_LAYOUT 1
+#define LV_USE_DEMO_FLEX_LAYOUT 0
 
 /** Multi-language demo */
-#define LV_USE_DEMO_MULTILANG 1
+#define LV_USE_DEMO_MULTILANG 0
 
 /** Smartwatch demo */
 #define LV_USE_DEMO_SMARTWATCH 0
