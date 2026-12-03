@@ -1,12 +1,9 @@
-# Ignore build folder
+# Build output
 build/
-bin/
 
-# Ignore all dot folders, with below exceptions
-.*/
+# Tooling
+.cache/
+compile_commands.json
 
-# VSCode
-.vscode
-
-# MacOS file
+# OS files
 .DS_Store

@@ -1,189 +1,88 @@
-# VSCode Simulator project for LVGL
+# LVGL Simulator for VSCode
 
-[LVGL](https://github.com/lvgl/lvgl) is written mainly for microcontrollers and embedded systems, however you can run the library **on your PC** as well without any embedded hardware. The code written on PC can be simply copied when your are using an embedded system.
+A minimal, ready-to-debug PC simulator for [LVGL](https://github.com/lvgl/lvgl)
+and the [LVGL Editor](https://lvgl.io/pro). It runs LVGL in an SDL window so you
+can build and debug embedded GUIs without any hardware.
 
-This project is pre-configured for VSCode and should work work on Windows, Linux and MacOs as well. FreeRTOS is also included and can be optionally enabled to better simulate embedded system's behavior. 
+- `lvgl/` – LVGL as a git submodule
+- `lv_conf.h` – LVGL configuration
+- `ui/` – export your UI from the LVGL Editor here
+- `src/` – `main.c` and the SDL display/input setup
+- `.vscode/` – build, run and debug configuration
 
-## Get started
-
-### Install SDL and the build tools
-
-- **Windows (vcpkg):** `vcpkg install sdl2`  (`vcpkg` can be installed from [https://github.com/microsoft/vcpkg](https://github.com/microsoft/vcpkg)) Also install either MinGW or another compiler and `cmake`.
-- **macOS (Homebrew):** `brew install sdl2 cmake make`  
-- **Linux:**  
-  - **Debian/Ubuntu:** `sudo apt install build-essential cmake libsdl2-dev`  
-  - **Arch:** `sudo pacman -S base-devel cmake sdl2`  
-  - **Fedora:** `sudo dnf install @development-tools cmake SDL2-devel`  
-- **Manual Installation of SDL:** Download from [SDL’s website](https://github.com/libsdl-org/SDL/releases) and place headers/libraries in your project.
-- **Verify Installation:** `sdl2-config --version`, `cmake --version`, `gcc --version`, `g++ --version` (should return the installed version).  
-
-### Get the PC project
-
-Clone the PC project and the related sub modules:
+## Get the project
 
 ```bash
 git clone --recursive https://github.com/lvgl/lv_port_pc_vscode
 ```
 
-## Usage
+If you cloned without `--recursive`, run `git submodule update --init`.
 
-### Visual Studio Code
+## Dependencies
 
-1. Be sure you have installed [SDL and the build tools](#install-sdl-and-the-build-tools)
-2. Open the project by double clicking on `simulator.code-workspace` or opening it with `File/Open Workspace from File`
-3. Install the recommended plugins
-4. Click the Run and Debug page on the left, and select `Debug LVGL demo with gdb` from the drop-down on the top. Like this:
-![image](https://github.com/lvgl/lv_port_pc_vscode/assets/7599318/f527b235-5718-4949-b5f0-bd807b3a64ba)
-5. Click the Play button or hit F5 to start debugging.
-
-#### ArchLinux User
-
-VSCode does not officially provide an installation package under Arch, you need to use the AUR manager `paru` to install it.
-The command is as follows:
+You need **CMake** (≥ 3.16), a **C compiler**, a **debugger** and **SDL2**.
 
 ```bash
-paru -S visual-studio-code-bin
+# Debian / Ubuntu
+sudo apt install build-essential cmake gdb libsdl2-dev
+# Arch
+sudo pacman -S base-devel cmake gdb sdl2
+# Fedora
+sudo dnf install @development-tools cmake gdb SDL2-devel
+# macOS
+brew install cmake sdl2
 ```
 
-#### macOS
-
-Apple's default clang does not support the `-fsanitize=leak` flag.
-
-to build using the latest version of clang from homebrew, do the following:
-
-1. `brew install llvm`
-
-2. cmd+shift+p and run `Cmake: select a kit`, then `[Scan for kits]`
-
-3. then cmd+shift+p and run `Cmake: select a kit`, select the version of clang you just installed from homebrew (it should say `Using compilers C=/opt/homebrew/opt/llvm/bin/clang ...`)
-
-4. reconfigure by running cmd+shift+p `Cmake: Configure`
-
-5. build using [step 4 above](#visual-studio-code)
-
-### FreeRTOS configuration
-To correctly configure the project, the RTOS (Real-Time Operating System) requires a significant amount of heap memory, especially when debugging an SDL (Simple DirectMedia Layer) window application. In this project, the heap memory has been experimentally set to **512 MB**.
-
-```c
-#define configTOTAL_HEAP_SIZE ( ( size_t ) ( 512 * 1024 * 1024 ) )  // 512 MB Heap
-```
-This configuration ensures that the SDL window is displayed in a timely manner. If this value is reduced, it may cause significant delays in the SDL window's appearance. If the allocated heap memory is too small, the window may fail to appear altogether.
-Therefore, it is crucial to allocate sufficient heap memory to ensure smooth execution and debugging experience.
-
-### Enable FreeRTOS 
-To enable the rtos part of this project select in lv_conf.h `#define LV_USE_OS   LV_OS_NONE` to `#define LV_USE_OS  LV_OS_FREERTOS`
-Additionaly you have to enable the compilation of all FreeRTOS Files by turning on the `option(USE_FREERTOS "Enable FreeRTOS" OFF)` in the CMakeLists.txt file or
-by enabling the same flag from the command line when bootstrapping `cmake`:
+On **Windows** use [MSYS2](https://www.msys2.org/):
 
 ```bash
-cmake -B build -DUSE_FREERTOS=ON
+pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake mingw-w64-x86_64-SDL2
 ```
 
-### CMake
+## Build and run
 
-This project uses CMake under the hood which can be used without Visula Studio Code too. Just type these in a Terminal when you are in the project's root folder:
+### In VSCode
+
+1. Open the project folder and install the recommended extensions
+   (_CodeLLDB_, _clangd_).
+2. Press **F5** to build and start debugging.
+
+`Ctrl+Shift+B` only builds; the **Run** task builds and runs without the debugger.
+
+### From the command line
 
 ```bash
-mkdir build
-cd build
-cmake ..
-make -j
+cmake -B build
+cmake --build build -j
+cmake --build build --target run
 ```
 
-## Run demos and examples
+The `run` target starts the simulator from the project root, so the `A:ui`
+asset path resolves to the `ui/` folder.
 
-By default, the widgets demo (`lv_demo_widgets()`) will run. If you want to run a different demo or example from the LVGL library,
-simply replace the demo function call in the code with another one—such as `lv_demo_benchmark()` or `lv_example_label_1()`.
+## Configuration
 
-```c
-int main(int argc, char **argv)
-{
-  /* ... */
-  /* Run the default demo */
-  /* To try a different demo or example, replace this with one of: */
-  /* - lv_demo_benchmark(); */
-  /* - lv_demo_stress(); */
-  /* - lv_example_label_1(); */
-  /* - etc. */
-  lv_demo_widgets(); 
+LVGL is configured in `lv_conf.h`. It is generated from
+[`configs/base.defconfig`](configs/base.defconfig), plus the optional fragments in
+[`configs/fragments/`](configs/fragments/) (logging, monitors, asserts). The LVGL
+Editor regenerates it when you configure the project. Without the Editor, edit
+`lv_conf.h` directly.
 
-  while(1) {
-      /* ... */
-  }
-  return 0;
-}
-```
+The window size is set by `hal_init(800, 480)` in [`src/main.c`](src/main.c).
 
-## Optional library
+## Using your LVGL Editor UI
 
-There are also FreeType and FFmpeg support. You can install these according to the followings:
+Export C code from the LVGL Editor into the [`ui/`](ui/) folder. It is detected
+automatically and `main.c` calls `ui_init("A:ui")`. To show one of your screens, uncomment
+the `lv_screen_load(...)` example in [`src/main.c`](src/main.c) and put your
+screen's create function in it.
+See [using exported C code](https://lvgl.io/docs/pro/integration/using-exported-c-code).
 
-### Linux
+Until a UI is exported, the LVGL widgets demo runs.
 
-```bash
-# FreeType support
-wget https://kumisystems.dl.sourceforge.net/project/freetype/freetype2/2.13.2/freetype-2.13.2.tar.xz
-tar -xf freetype-2.13.2.tar.xz
-cd freetype-2.13.2
-make
-make install
-```
+## Support
 
-```bash
-# FFmpeg support
-git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg
-cd ffmpeg
-git checkout release/6.0
-./configure --disable-all --disable-autodetect --disable-podpages --disable-asm --enable-avcodec --enable-avformat --enable-decoders --enable-encoders --enable-demuxers --enable-parsers --enable-protocol='file' --enable-swscale --enable-zlib
-make
-sudo make install
-```
-### (RT)OS support
-Works with any OS like pthred, Windows, FreeRTOS, etc. It has build in support for FreeRTOS. 
-
-## Test
-This project is configured for [VSCode](https://code.visualstudio.com) and is tested on: 
-- Ubuntu Linux 
-- Windows WSL (Ubuntu Linux)
-
-It requires a working version of GCC, GDB and make in your path.
-
-To allow debugging inside VSCode you will also require a GDB [extension](https://marketplace.visualstudio.com/items?itemName=webfreak.debug) or other suitable debugger. All the requirements, build and debug settings have been pre-configured in the [.workspace](simulator.code-workspace) file.
-
-The project can use **SDL** but it can be easily relaced by any other built-in LVGL dirvers.
-
-## Integration with LVGL Pro
-
-This project supports integration with LVGL Pro projects for UI development.
-
-### Setup
-
-1. Configure CMake with your LVGL Pro project folder:
-
-```bash
-cmake -B build -DLVGL_PRO_PROJECT_DIR=<path-to-lvgl-pro-project>
-```
-
-Build your project:
-
-```bash
-cmake --build build
-```
-
-### Usage in Code
-
-In your main.c, include the UI header from your LVGL Pro project and replace the default demo with your screen.
-
-```c
-#include "ui.h"
-
-int main(void) {
-
-    /*Initialization code for LVGL*/
-    
-    /* Initialize the LVGL Pro UI */
-    ui_init("<path-to-lvgl-pro-project>");
-    
-    /* ... rest of your application ...*/
-}
-```
+- LVGL documentation: [https://lvgl.io/docs/open](https://lvgl.io/docs/open)
+- LVGL Pro documentation: [https://lvgl.io/docs/pro](https://lvgl.io/docs/pro)
+- LVGL forum: [https://forum.lvgl.io](https://forum.lvgl.io)
+- Issues: [https://github.com/lvgl/lv_port_pc_vscode/issues](https://github.com/lvgl/lv_port_pc_vscode/issues)

@@ -1,97 +1,54 @@
 /**
  * @file main.c
  *
+ * LVGL PC simulator.
  */
 
-/*********************
- *      INCLUDES
- *********************/
-
-#ifndef _DEFAULT_SOURCE
-  #define _DEFAULT_SOURCE /* needed for usleep() */
-#endif
-
-#include <stdlib.h>
-#include <stdio.h>
-#ifdef _MSC_VER
-  #include <Windows.h>
-#else
-  #include <unistd.h>
-  #include <pthread.h>
-#endif
 #include "lvgl/lvgl.h"
-#include "lvgl/examples/lv_examples.h"
-#include "lvgl/demos/lv_demos.h"
-#include <SDL.h>
+#include "hal.h"
 
-#include "hal/hal.h"
-
-/*********************
- *      DEFINES
- *********************/
-
-/**********************
- *      TYPEDEFS
- **********************/
-
-/**********************
- *  STATIC PROTOTYPES
- **********************/
-
-/**********************
- *  STATIC VARIABLES
- **********************/
-
-/**********************
- *      MACROS
- **********************/
-
-/**********************
- *   GLOBAL FUNCTIONS
- **********************/
-
-#if LV_USE_OS != LV_OS_FREERTOS
-
-int main(int argc, char **argv)
-{
-  (void)argc; /*Unused*/
-  (void)argv; /*Unused*/
-
-  /*Initialize LVGL*/
-  lv_init();
-
-  /*Initialize the HAL (display, input devices, tick) for LVGL*/
-  sdl_hal_init(320, 480);
-
-  /* Run the default demo */
-  /* To try a different demo or example, replace this with one of: */
-  /* - lv_demo_benchmark(); */
-  /* - lv_demo_stress(); */
-  /* - lv_example_label_1(); */
-  /* - etc. */
-  lv_demo_widgets();
-
-  while(1) {
-    /* Periodically call the lv_task handler.
-     * It could be done in a timer interrupt or an OS task too.*/
-    uint32_t sleep_time_ms = lv_timer_handler();
-    if(sleep_time_ms == LV_NO_TIMER_READY){
-	sleep_time_ms =  LV_DEF_REFR_PERIOD;
-    }
-#ifdef _MSC_VER
-    Sleep(sleep_time_ms);
+#if HAS_UI
+/* Header exported by the LVGL Editor into the ui/ folder */
+#include "ui/ui.h"
 #else
-    usleep(sleep_time_ms * 1000);
+#include "lvgl/demos/lv_demos.h"
 #endif
-  }
 
-  return 0;
+#ifdef _WIN32
+#include <windows.h>
+static void msleep(uint32_t ms) { Sleep(ms); }
+#else
+#include <unistd.h>
+static void msleep(uint32_t ms) { usleep(ms * 1000); }
+#endif
+
+int main(void)
+{
+    lv_init();
+
+    /* Create the SDL window and the input devices */
+    hal_init(800, 480);
+
+#if HAS_UI
+    /* Initialize the UI exported from the LVGL Editor.
+     * "A:ui" tells LVGL where the file-based assets (images, fonts) are,
+     * relative to the working directory (the project root). */
+    ui_init("A:ui");
+
+    /* Load one of your screens, e.g.:
+     *     lv_screen_load(home_create());
+     */
+#else
+    /* No UI exported yet: run the widgets demo.
+     * Export your UI from the LVGL Editor into ui/ to see it here. */
+    lv_demo_widgets();
+#endif
+
+    while(1) {
+        uint32_t idle_ms = lv_timer_handler();
+        if(idle_ms == LV_NO_TIMER_READY) idle_ms = LV_DEF_REFR_PERIOD;
+        msleep(idle_ms);
+    }
+
+    return 0;
 }
-
-
-#endif
-
-/**********************
- *   STATIC FUNCTIONS
- **********************/
-
