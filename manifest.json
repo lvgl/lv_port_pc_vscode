@@ -1,7 +1,10 @@
 {
     "name": "Simulator project for LVGL embedded GUI Library",
+    "groups": [
+        "Simulator"
+    ],
     "maintainer": "LVGL",
-    "hostOperatingsystem": [
+    "host_operating_system": [
         "Linux",
         "Windows",
         "MacOS"
@@ -11,12 +14,12 @@
         "SDL"
     ],
     "description": "LVGL is written mainly for microcontrollers and embedded systems, however you can run the library on your PC as well without any embedded hardware. The code written on PC can be simply copied when you are using an embedded system. The project can use SDL but it can be easily replaced by any other built-in LVGL drivers.",
-    "shortDescription": "VSCode-based project to run LVGL on PC.",
-    "urlToClone": "https://github.com/lvgl/lv_port_pc_vscode",
+    "short_description": "VSCode-based project to run LVGL on PC.",
+    "url_to_clone": "https://github.com/lvgl/lv_port_pc_vscode",
     "logos": [
-        "https://raw.githubusercontent.com/lvgl/project-creator/master/meta/images/vscode/logo.svg"
+        "https://static.lvgl.io/lvgl_project_creator/meta/images/vscode/logo.svg"
     ],
-    "image": "https://raw.githubusercontent.com/lvgl/project-creator/master/meta/images/vscode/logo.svg",
+    "image": "https://static.lvgl.io/lvgl_project_creator/meta/images/vscode/logo.svg",
     "lvgl_version": "v9.6.0",
     "ui_folder_path": "./ui",
     "defconfig_output_path": "project.defconfig",
