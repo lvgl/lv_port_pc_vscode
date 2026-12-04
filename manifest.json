@@ -1,5 +1,5 @@
 {
-    "name": "Simulator project for LVGL embedded GUI Library",
+    "name": "VSCode Simulator",
     "groups": [
         "Simulator"
     ],
@@ -23,6 +23,7 @@
     "lvgl_version": "v9.6.0",
     "ui_folder_path": "./ui",
     "defconfig_output_path": "project.defconfig",
+    "lv_conf_output_path": "lv_conf.h",
     "kconfig_root_path": "lvgl/Kconfig",
     "configs": [
         {

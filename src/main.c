@@ -35,7 +35,7 @@ int main(void)
     lv_lock();
 
 #if HAS_UI
-    /* Initialize the UI exported from the LVGL Editor.
+    /* Initialize the UI exported from the LVGL Pro Editor.
      * "A:ui" tells LVGL where the file-based assets (images, fonts) are,
      * relative to the working directory (the project root). */
     ui_init("A:ui");

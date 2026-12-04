@@ -24,35 +24,20 @@ if(MSVC)
 endif()
 
 # ---------------------------------------------------------------------------
-#  LVGL (git submodule) configured with Kconfig
+#  LVGL (git submodule) configured by ./lv_conf.h
 #
-#  project.defconfig is written by the LVGL Editor from the configs in
-#  manifest.json. Without it, DEFCONFIG is used.
+#  The LVGL Editor overwrites lv_conf.h with the config picked from
+#  manifest.json. Without the Editor, edit it directly.
 # ---------------------------------------------------------------------------
 if(NOT EXISTS "${CMAKE_SOURCE_DIR}/lvgl/CMakeLists.txt")
   message(FATAL_ERROR "The lvgl submodule is missing. Run:\n  git submodule update --init")
 endif()
 
-if(WIN32)
-  set(_default_defconfig "${CMAKE_SOURCE_DIR}/configs/windows.defconfig")
-else()
-  set(_default_defconfig "${CMAKE_SOURCE_DIR}/configs/sdl2.defconfig")
-endif()
-set(DEFCONFIG "${_default_defconfig}" CACHE STRING
-    "Defconfig, or ;-separated list of fragments, used when there's no project.defconfig")
-set(PROJECT_DEFCONFIG "${CMAKE_SOURCE_DIR}/project.defconfig")
+set(LV_BUILD_CONF_PATH "${CMAKE_SOURCE_DIR}/lv_conf.h" CACHE PATH "" FORCE)
+# Read lv_conf.h into the CONFIG_LV_* variables used below. LVGL also links
+# what lv_conf.h enables, e.g. SDL2 when LV_USE_SDL is set.
+set(LV_BUILD_SET_CONFIG_OPTS ON CACHE BOOL "parse lv_conf.h" FORCE)
 
-set(LV_BUILD_USE_KCONFIG ON CACHE BOOL "use kconfig" FORCE)
-if(EXISTS "${PROJECT_DEFCONFIG}")
-  message(STATUS "Using ${PROJECT_DEFCONFIG} to build LVGL")
-  set(LV_BUILD_DEFCONFIG_PATH "${PROJECT_DEFCONFIG}" CACHE PATH "path to defconfig" FORCE)
-else()
-  message(STATUS "No project.defconfig found, using ${DEFCONFIG} to build LVGL")
-  set(LV_BUILD_DEFCONFIG_PATH "${DEFCONFIG}" CACHE PATH "path to defconfig" FORCE)
-endif()
-
-# Sets the CONFIG_LV_* variables used below. LVGL links SDL2 itself when
-# CONFIG_LV_USE_SDL is set.
 add_subdirectory(lvgl)
 
 set(BACKEND_LIBS "")

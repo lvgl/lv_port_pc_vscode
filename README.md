@@ -1,13 +1,15 @@
 # LVGL Simulator for VSCode
 
 A minimal, ready-to-debug PC simulator for [LVGL](https://github.com/lvgl/lvgl)
-and the [LVGL Editor](https://lvgl.io/pro). It runs LVGL in an SDL window so you
-can build and debug embedded GUIs without any hardware.
+and the [LVGL Editor](https://lvgl.io/pro). It runs LVGL in a desktop window
+(SDL2, or LVGL's own Win32 driver on Windows) so you can build and debug
+embedded GUIs without any hardware.
 
 - `lvgl/` – LVGL as a git submodule
-- `lv_conf.h` – LVGL configuration
+- `lv_conf.h` – LVGL configuration (SDL2 by default)
+- `configs/` – the configurations the LVGL Editor turns into `lv_conf.h`
 - `ui/` – export your UI from the LVGL Editor here
-- `src/` – `main.c` and the SDL display/input setup
+- `src/` – `main.c` and the display/input setup
 - `.vscode/` – build, run and debug configuration
 
 ## Get the project
@@ -20,24 +22,40 @@ If you cloned without `--recursive`, run `git submodule update --init`.
 
 ## Dependencies
 
-You need **CMake** (≥ 3.16), a **C compiler**, a **debugger** and **SDL2**.
+You need **CMake** (≥ 3.16), a **C compiler**, **Python 3** and **SDL2**
+(not on Windows, see below). CMake runs a Python script from LVGL to read
+`lv_conf.h`.
 
 ```bash
 # Debian / Ubuntu
-sudo apt install build-essential cmake gdb libsdl2-dev
+sudo apt install build-essential cmake python3 libsdl2-dev
 # Arch
-sudo pacman -S base-devel cmake gdb sdl2
+sudo pacman -S base-devel cmake python sdl2
 # Fedora
-sudo dnf install @development-tools cmake gdb SDL2-devel
+sudo dnf install @development-tools cmake python3 SDL2-devel
 # macOS
-brew install cmake sdl2
+brew install cmake python sdl2
 ```
 
-On **Windows** use [MSYS2](https://www.msys2.org/):
+### Windows
 
-```bash
-pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake mingw-w64-x86_64-SDL2
-```
+Use LVGL's built-in Win32 driver. It needs nothing besides the compiler, so
+you don't have to install SDL2.
+
+1. Install Visual Studio with the _Desktop development with C++_ workload,
+   CMake and [Python 3](https://www.python.org/downloads/) (tick _Add
+   python.exe to PATH_).
+2. MSVC can't do the step that reads `lv_conf.h`, so also run:
+
+   ```bash
+   pip install pcpp
+   ```
+
+3. Switch `lv_conf.h` to the Win32 driver, see
+   [Use the Win32 driver](#use-the-win32-driver).
+
+If you need SDL2 on Windows anyway, use [MSYS2](https://www.msys2.org/) and
+keep `SDL2.dll` (in `C:\msys64\mingw64\bin`) on your `PATH`.
 
 ## Build and run
 
@@ -62,13 +80,37 @@ asset path resolves to the `ui/` folder.
 
 ## Configuration
 
-LVGL is configured in `lv_conf.h`. It is generated from
-[`configs/base.defconfig`](configs/base.defconfig), plus the optional fragments in
-[`configs/fragments/`](configs/fragments/) (logging, monitors, asserts). The LVGL
-Editor regenerates it when you configure the project. Without the Editor, edit
-`lv_conf.h` directly.
+### Via lv_conf.h
+
+LVGL is configured in `lv_conf.h`. Edit it and rebuild. CMake reads it again
+on the next build.
+
+### Via LVGL Pro
+
+When you create a project with the LVGL Pro Editor, you pick a configuration and
+options, and the Editor overwrites `lv_conf.h` with them:
+
+- [`configs/sdl2.defconfig`](configs/sdl2.defconfig): SDL2 window. This is the
+  default `lv_conf.h`.
+- [`configs/windows.defconfig`](configs/windows.defconfig): LVGL's Win32 driver,
+  Windows only.
+- [`configs/fragments/`](configs/fragments/): the options (logging, monitors,
+  asserts, redraw debug).
 
 The window size is set by `hal_init(800, 480)` in [`src/main.c`](src/main.c).
+
+### Use the Win32 driver
+
+To run on Windows without SDL2, change these three lines in `lv_conf.h`:
+
+```c
+#define LV_USE_OS LV_OS_WINDOWS
+#define LV_USE_SDL 0
+#define LV_USE_WINDOWS 1
+```
+
+`LV_USE_WINDOWS` is inside an `#if LV_USE_OS == LV_OS_WINDOWS` block, so it
+only takes effect together with `LV_USE_OS`.
 
 ## Using your LVGL Editor UI
 
