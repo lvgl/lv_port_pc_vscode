@@ -1,7 +1,8 @@
 /**
  * @file hal.h
  *
- * Creates the simulator's display and input devices using SDL.
+ * Creates the simulator's display and input devices using SDL or LVGL's
+ * Win32 driver, whichever the configuration enables.
  */
 
 #ifndef HAL_H
@@ -14,7 +15,7 @@ extern "C" {
 #include "lvgl/lvgl.h"
 
 /**
- * Create the SDL window and the mouse, mouse wheel and keyboard input devices.
+ * Create the window and the mouse, mouse wheel and keyboard input devices.
  * @param hor_res   horizontal resolution in pixels
  * @param ver_res   vertical resolution in pixels
  * @return          the created display

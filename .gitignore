@@ -7,3 +7,6 @@ compile_commands.json
 
 # OS files
 .DS_Store
+
+# Dependencies LVGL fetches when they are not installed (e.g. SDL2)
+.deps/

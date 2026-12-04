@@ -23,14 +23,20 @@
     "lvgl_version": "v9.6.0",
     "ui_folder_path": "./ui",
     "defconfig_output_path": "project.defconfig",
-    "lv_conf_output_path": "lv_conf.h",
     "kconfig_root_path": "lvgl/Kconfig",
     "configs": [
         {
-            "name": "SDL",
-            "description": "Window on the desktop via SDL2 with mouse and keyboard input, software rendering.",
+            "name": "SDL2",
+            "description": "Window on the desktop via SDL2 with mouse and keyboard input, software rendering. Linux, macOS, and Windows with MSYS2.",
             "defconfigs": [
-                "configs/base.defconfig"
+                "configs/sdl2.defconfig"
+            ]
+        },
+        {
+            "name": "Windows",
+            "description": "Window on Windows via LVGL's built-in Win32 driver with mouse and keyboard input, software rendering. Needs no SDL2.",
+            "defconfigs": [
+                "configs/windows.defconfig"
             ]
         }
     ],

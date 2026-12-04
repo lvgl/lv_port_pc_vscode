@@ -26,8 +26,13 @@ int main(void)
 {
     lv_init();
 
-    /* Create the SDL window and the input devices */
+    /* Create the window and the input devices. Call it before lv_lock(): the
+     * Win32 driver's window thread needs the lock while the window opens. */
     hal_init(800, 480);
+
+    /* The Win32 driver runs its window on another thread, so build the UI
+     * while holding the LVGL lock. Without an OS (SDL) this does nothing. */
+    lv_lock();
 
 #if HAS_UI
     /* Initialize the UI exported from the LVGL Editor.
@@ -43,6 +48,8 @@ int main(void)
      * Export your UI from the LVGL Editor into ui/ to see it here. */
     lv_demo_widgets();
 #endif
+
+    lv_unlock();
 
     while(1) {
         uint32_t idle_ms = lv_timer_handler();

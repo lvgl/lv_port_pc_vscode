@@ -1,0 +1,37 @@
+# PC simulator on Windows with LVGL's built-in Win32 driver (no SDL2 needed).
+# Fragments in configs/fragments/ are merged on top of it (later ones win).
+
+# The Win32 driver provides the window, mouse and keyboard. It runs its window
+# on a separate thread, so it needs LVGL's Windows OS layer.
+CONFIG_LV_OS_WINDOWS=y
+CONFIG_LV_USE_WINDOWS=y
+CONFIG_LV_COLOR_FORMAT_XRGB8888=y
+
+# C standard library: no fixed heap to size on a desktop
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_LV_USE_CLIB_STRING=y
+CONFIG_LV_USE_CLIB_SPRINTF=y
+
+# File system for the Editor's file-based assets: ui_init("A:ui")
+CONFIG_LV_USE_FS_STDIO=y
+CONFIG_LV_FS_STDIO_LETTER=65
+
+# Asset decoders and fonts commonly used by the Editor
+CONFIG_LV_USE_LODEPNG=y
+CONFIG_LV_USE_TINY_TTF=y
+CONFIG_LV_TINY_TTF_FILE_SUPPORT=y
+CONFIG_LV_FONT_MONTSERRAT_12=y
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_16=y
+CONFIG_LV_FONT_MONTSERRAT_18=y
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_FONT_MONTSERRAT_24=y
+
+# Required by the C code exported from the Editor
+CONFIG_LV_USE_OBJ_NAME=y
+CONFIG_LV_USE_TRANSLATION=y
+
+# Shown when no UI is exported to ui/ yet
+CONFIG_LV_BUILD_DEMOS=y
+CONFIG_LV_USE_DEMO_WIDGETS=y
+# CONFIG_LV_BUILD_EXAMPLES is not set
