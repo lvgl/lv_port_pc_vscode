@@ -17,7 +17,7 @@
       "options": { "cwd": "${workspaceFolder}" },
       "dependsOn": "Configure",
       "group": { "kind": "build", "isDefault": true },
-      "problemMatcher": ["$gcc"]
+      "problemMatcher": []
     },
     {
       "label": "Run",
@@ -26,7 +26,24 @@
       "args": ["--build", "build", "--target", "run"],
       "options": { "cwd": "${workspaceFolder}" },
       "dependsOn": "Configure",
-      "problemMatcher": ["$gcc"]
+      "problemMatcher": []
+    },
+    {
+      "label": "Configure UI Simulator",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["-S", "sim", "-B", "build", "-DCMAKE_BUILD_TYPE=Debug"],
+      "options": { "cwd": "${workspaceFolder}/ui" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build UI Simulator",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "build", "-j"],
+      "options": { "cwd": "${workspaceFolder}/ui" },
+      "dependsOn": "Configure UI Simulator",
+      "problemMatcher": []
     }
   ]
 }
