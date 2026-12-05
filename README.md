@@ -24,7 +24,8 @@ If you cloned without `--recursive`, run `git submodule update --init`.
 
 You need **CMake** (≥ 3.16), a **C compiler**, **Python 3** and **SDL2**
 (not on Windows, see below). CMake runs a Python script from LVGL to read
-`lv_conf.h`.
+`lv_conf.h`. Without Python it still builds: CMake reads `lv_conf.h` with a
+simpler fallback and prints a warning.
 
 ```bash
 # Debian / Ubuntu
