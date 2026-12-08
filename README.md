@@ -8,6 +8,7 @@ embedded GUIs without any hardware.
 - `lvgl/` – LVGL as a git submodule
 - `lv_conf.h` – LVGL configuration (SDL2 by default)
 - `configs/` – the configurations the LVGL Editor turns into `lv_conf.h`
+- `Kconfig` – LVGL's Kconfig plus the UI resolution, read by the LVGL Editor
 - `ui/` – export your UI from the LVGL Editor here
 - `src/` – `main.c` and the display/input setup
 - `.vscode/` – build, run and debug configuration
@@ -91,14 +92,16 @@ on the next build.
 When you create a project with the LVGL Pro Editor, you pick a configuration and
 options, and the Editor overwrites `lv_conf.h` with them:
 
-- [`configs/sdl2.defconfig`](configs/sdl2.defconfig): SDL2 window. This is the
-  default `lv_conf.h`.
+- [`configs/sdl2.defconfig`](configs/sdl2.defconfig): SDL2 window. The default
+  `lv_conf.h` is this plus the fonts the widgets demo uses.
 - [`configs/windows.defconfig`](configs/windows.defconfig): LVGL's Win32 driver,
   Windows only.
 - [`configs/fragments/`](configs/fragments/): the options (logging, monitors,
   asserts, redraw debug).
 
-The window size is set by `hal_init(800, 480)` in [`src/main.c`](src/main.c).
+The window size is `UI_HOR_RES` × `UI_VER_RES`. The Editor writes them into
+`lv_conf.h` from the resolution you pick. Without them,
+[`src/main.c`](src/main.c) uses 800 × 480.
 
 ### Use the Win32 driver
 

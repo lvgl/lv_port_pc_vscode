@@ -24,7 +24,7 @@
     "ui_folder_path": "./ui",
     "defconfig_output_path": "project.defconfig",
     "lv_conf_output_path": "lv_conf.h",
-    "kconfig_root_path": "lvgl/Kconfig",
+    "kconfig_root_path": "Kconfig",
     "configs": [
         {
             "name": "SDL2",

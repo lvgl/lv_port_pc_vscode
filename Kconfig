@@ -1,0 +1,17 @@
+rsource "lvgl/Kconfig"
+
+menu "UI"
+config UI_HOR_RES
+	int "Horizontal resolution of the UI"
+	default 800
+	help
+		Width of the UI in pixels. The LVGL Editor sets it from the
+		project's resolution.
+
+config UI_VER_RES
+	int "Vertical resolution of the UI"
+	default 480
+	help
+		Height of the UI in pixels. The LVGL Editor sets it from the
+		project's resolution.
+endmenu

@@ -14,6 +14,14 @@
 #include "lvgl/demos/lv_demos.h"
 #endif
 
+/* The LVGL Editor writes the UI's resolution into lv_conf.h */
+#ifndef UI_HOR_RES
+#define UI_HOR_RES 800
+#endif
+#ifndef UI_VER_RES
+#define UI_VER_RES 480
+#endif
+
 #ifdef _WIN32
 #include <windows.h>
 static void msleep(uint32_t ms) { Sleep(ms); }
@@ -28,7 +36,7 @@ int main(void)
 
     /* Create the window and the input devices. Call it before lv_lock(): the
      * Win32 driver's window thread needs the lock while the window opens. */
-    hal_init(800, 480);
+    hal_init(UI_HOR_RES, UI_VER_RES);
 
     /* The Win32 driver runs its window on another thread, so build the UI
      * while holding the LVGL lock. Without an OS (SDL) this does nothing. */
